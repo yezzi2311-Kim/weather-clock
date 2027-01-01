@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#ddd3c5}
-body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif;color:#45403a;-webkit-user-select:none;user-select:none}
-#app{position:absolute;top:0;left:0;right:0;bottom:0;padding:2.4rem 2.8rem;background:#ddd3c5;background:-webkit-linear-gradient(top,#ddd3c5,#d6cabb);background:linear-gradient(to bottom,#ddd3c5,#d6cabb);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.y{color:#7f4f3c}.s{color:#5f574e}
+html,body{height:100%;overflow:hidden;background:#c6b097}
+body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif;color:#2e2620;-webkit-user-select:none;user-select:none}
+#app{position:absolute;top:0;left:0;right:0;bottom:0;padding:2.4rem 2.8rem;background:#c6b097;background:-webkit-linear-gradient(top,#c6b097,#b9a187);background:linear-gradient(to bottom,#c6b097,#b9a187);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.y{color:#642d1c}.s{color:#453a30}
 #top{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline}
 #date{font-size:3.4rem;font-weight:600}#upd{font-size:1.7rem}
 #mid{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center;min-height:0}
@@ -26,16 +26,16 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 #temp{font-size:8.6rem;font-weight:200;margin:0 2.4rem 0 1.2rem;font-family:"HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif}
 #temp small{font-size:3rem}
 #desc{text-align:left}#desc b{display:block;font-size:3.6rem;font-weight:600}
-#place{display:inline-block;margin-top:.8rem;padding:.7rem 1.4rem;border:1px solid #a3937f;border-radius:.8rem;font-size:2rem}
+#place{display:inline-block;margin-top:.8rem;padding:.7rem 1.4rem;border:1px solid #8b745d;border-radius:.8rem;font-size:2rem}
 #hum{font-size:2rem;margin-left:1rem}
-#sum{font-size:2.1rem;line-height:1.55;border-top:1px solid #b0a18d;padding:1.3rem 0}
+#sum{font-size:2.1rem;line-height:1.55;border-top:1px solid #957e67;padding:1.3rem 0}
 #days,#info{display:-webkit-flex;display:flex;margin:0 -.6rem}
-.d{-webkit-flex:1;flex:1;margin:0 .6rem;padding:1.3rem 1.5rem;border:1px solid #a3937f;border-radius:1.2rem;background:rgba(255,255,255,.07);position:relative;font-size:1.9rem;line-height:1.5}
+.d{-webkit-flex:1;flex:1;margin:0 .6rem;padding:1.3rem 1.5rem;border:1px solid #8b745d;border-radius:1.2rem;background:rgba(255,255,255,.07);position:relative;font-size:1.9rem;line-height:1.5}
 .d b{font-size:2.3rem}.d svg{position:absolute;right:.9rem;top:.9rem;width:5rem;height:5rem}.d .t{font-size:3rem;line-height:1.4}
 #info{margin-top:1.6rem}
-.i{-webkit-flex:1;flex:1;margin:0 .6rem;padding:0 1.5rem;border-left:1px solid #b0a18d;font-size:2.3rem;line-height:1.5}
+.i{-webkit-flex:1;flex:1;margin:0 .6rem;padding:0 1.5rem;border-left:1px solid #957e67;font-size:2.3rem;line-height:1.5}
 .i:first-child{border-left:0}.i .y{font-size:1.8rem}
-#quote{text-align:center;font-size:2.4rem;line-height:1.5;border-top:1px solid #b0a18d;margin-top:1.6rem;padding-top:1.5rem}
+#quote{text-align:center;font-size:2.4rem;line-height:1.5;border-top:1px solid #957e67;margin-top:1.6rem;padding-top:1.5rem}
 .land #main{display:-webkit-flex;display:flex;-webkit-flex:1;flex:1;min-height:0}
 #main{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0}
 .land #main{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center}
@@ -44,10 +44,10 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 .land #now svg{width:9rem;height:9rem}.land #temp{font-size:7rem}
 .night,.night #app{background:#000}.night #app{color:#a8743a}.night .y,.night .s{color:#8a6030}.night #app svg{opacity:.45}
 .night .d{background:none}.night .d,.night #place,.night .i,.night #sum,.night #quote{border-color:#3a2a18}
-#pick{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#ddd3c5;padding:4rem;overflow:auto;-webkit-overflow-scrolling:touch}
+#pick{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#c6b097;padding:4rem;overflow:auto;-webkit-overflow-scrolling:touch}
 #pick h2{font-size:3.4rem;margin-bottom:2rem}
-#pick a{display:inline-block;width:30%;margin:0 3% 1.6rem 0;padding:1.7rem 0;text-align:center;font-size:2.6rem;border:1px solid #a3937f;border-radius:1rem}
-#pick a.on{background:#7f4f3c;color:#ddd3c5}
+#pick a{display:inline-block;width:30%;margin:0 3% 1.6rem 0;padding:1.7rem 0;text-align:center;font-size:2.6rem;border:1px solid #8b745d;border-radius:1rem}
+#pick a.on{background:#642d1c;color:#c6b097}
 </style>
 </head>
 <body>
@@ -94,13 +94,13 @@ function ago(k,t){var n=Math.round((kms(t)-kms(k))/864e5);return n===0?'今天':
 function sun(k,la,lo){var R=Math.PI/180,n=Math.round((kms(k)-Date.UTC(2000,0,1))/864e5)-lo/360+0.0008,M=(357.5291+0.98560028*n)%360,C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R),L=(M+C+282.9372)%360,T=n+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R),D=Math.asin(Math.sin(L*R)*Math.sin(23.44*R)),H=Math.acos((Math.sin(-0.833*R)-Math.sin(la*R)*Math.sin(D))/(Math.cos(la*R)*Math.cos(D)))/R/360;
  function f(x){var m=Math.round(((x+0.5+8/24)%1+1)%1*1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}return[f(T-H),f(T+H)]}
 function icon(c,night){var S='<svg viewBox="0 0 64 64">',i,
- sunS=function(x,y,r){var o='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#c98f52"/>';for(i=0;i<8;i++){var a=i*Math.PI/4;o+='<line x1="'+(x+Math.cos(a)*(r+4))+'" y1="'+(y+Math.sin(a)*(r+4))+'" x2="'+(x+Math.cos(a)*(r+8))+'" y2="'+(y+Math.sin(a)*(r+8))+'" stroke="#c98f52" stroke-width="3" stroke-linecap="round"/>'}return o},
- moon='<path d="M40 12a18 18 0 1 0 12 30A20 20 0 0 1 40 12z" fill="#b08a4e"/>',
+ sunS=function(x,y,r){var o='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#a05a1e"/>';for(i=0;i<8;i++){var a=i*Math.PI/4;o+='<line x1="'+(x+Math.cos(a)*(r+4))+'" y1="'+(y+Math.sin(a)*(r+4))+'" x2="'+(x+Math.cos(a)*(r+8))+'" y2="'+(y+Math.sin(a)*(r+8))+'" stroke="#a05a1e" stroke-width="3" stroke-linecap="round"/>'}return o},
+ moon='<path d="M40 12a18 18 0 1 0 12 30A20 20 0 0 1 40 12z" fill="#7d4f1a"/>',
  cl='<path d="M18 48a10 10 0 0 1 0-20 14 14 0 0 1 27-2 11 11 0 0 1 2 22z" fill="#fbf8f2"/>',up='<g transform="translate(0,-8)">'+cl+'</g>',
- rain='<path d="M22 46l-3 9M33 46l-3 9M44 46l-3 9" stroke="#5f7f92" stroke-width="3.5" stroke-linecap="round"/>';
+ rain='<path d="M22 46l-3 9M33 46l-3 9M44 46l-3 9" stroke="#35596e" stroke-width="3.5" stroke-linecap="round"/>';
  if(c<=1)S+=night?moon:sunS(32,32,13);else if(c==2)S+=(night?'<g transform="translate(16,-6) scale(.7)">'+moon+'</g>':sunS(44,20,9))+cl;
- else if(c==3)S+=cl;else if(c<50)S+=up+'<path d="M14 48h36M20 56h26" stroke="#8d8273" stroke-width="3.5" stroke-linecap="round"/>';
- else if(c>=95)S+=up+'<path d="M34 40l-8 11h7l-3 10 10-13h-7l4-8z" fill="#c98f52"/>';else S+=up+rain;return S+'</svg>'}
+ else if(c==3)S+=cl;else if(c<50)S+=up+'<path d="M14 48h36M20 56h26" stroke="#65574a" stroke-width="3.5" stroke-linecap="round"/>';
+ else if(c>=95)S+=up+'<path d="M34 40l-8 11h7l-3 10 10-13h-7l4-8z" fill="#a05a1e"/>';else S+=up+rain;return S+'</svg>'}
 function wx(c){var m={0:'晴朗',1:'大致晴朗',2:'多雲時晴',3:'陰天',45:'有霧',48:'有霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'下雨',65:'大雨',80:'短暫陣雨',81:'陣雨',82:'強陣雨',95:'雷雨',96:'雷雨',97:'強雷雨',99:'強雷雨'};return m[c]||(c>=71&&c<=77||c==85||c==86?'下雪':c<70?'下雨':'多變')}
 var last='',W=null;
 function day(){var d=tw(),k=key(d),L=lunar(k),j=next(JQ,k),h=next(HD,k),s=sun(k,PL[pi][1],PL[pi][2]),q=QT[Math.floor(kms(k)/864e5)%QT.length].split('|');
