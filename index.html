@@ -19,9 +19,9 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 #date{font-size:3.4rem;font-weight:600}#upd{font-size:1.7rem}
 #mid{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center;min-height:0}
 #part{font-size:3rem;letter-spacing:.4rem}
-#clock{font-size:19rem;line-height:1.1;font-weight:200;font-family:"HelveticaNeue-UltraLight","HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+#clock{font-size:18rem;line-height:1.08;font-weight:200;font-family:"HelveticaNeue-UltraLight","HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
 #sec{font-size:4rem;font-weight:300;display:inline-block;width:5.2rem;text-align:left;margin-right:-5.2rem}
-#now{margin-top:2.4rem;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#now{margin-top:1.5rem;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
 #now svg{width:11rem;height:11rem}
 #temp{font-size:8.6rem;font-weight:200;margin:0 2.4rem 0 1.2rem;font-family:"HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif}
 #temp small{font-size:3rem}
@@ -32,7 +32,8 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 #days,#info{display:-webkit-flex;display:flex;margin:0 -.6rem}
 .d{-webkit-flex:1;flex:1;margin:0 .6rem;padding:1.3rem 1.5rem;border:1px solid #8b745d;border-radius:1.2rem;background:rgba(255,255,255,.07);position:relative;font-size:1.9rem;line-height:1.5}
 .d b{font-size:2.3rem}.d svg{position:absolute;right:.9rem;top:.9rem;width:5rem;height:5rem}.d .t{font-size:3rem;line-height:1.4}
-#info{margin-top:1.6rem}
+#ride{text-align:center;font-size:1.9rem;line-height:1.5;margin-top:1.2rem}#ride span{display:inline-block;margin:0 .7rem}#ride b{color:#642d1c}
+#info{margin-top:1.5rem}
 .i{-webkit-flex:1;flex:1;margin:0 .6rem;padding:0 1.5rem;border-left:1px solid #957e67;font-size:2.3rem;line-height:1.5}
 .i:first-child{border-left:0}.i .y{font-size:1.8rem}
 #quote{text-align:center;font-size:2.4rem;line-height:1.5;border-top:1px solid #957e67;margin-top:1.6rem;padding-top:1.5rem}
@@ -43,7 +44,7 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 .land #clock{font-size:15rem}.land .d{padding:1.1rem;font-size:1.7rem}.land .d .t{font-size:2.4rem}.land .d svg{width:3.8rem;height:3.8rem}.land .i{padding:0 1rem;font-size:1.9rem}.land .i .y{font-size:1.6rem}
 .land #now svg{width:9rem;height:9rem}.land #temp{font-size:7rem}
 .night,.night #app{background:#000}.night #app{color:#a8743a}.night .y,.night .s{color:#8a6030}.night #app svg{opacity:.45}
-.night .d{background:none}.night .d,.night #place,.night .i,.night #sum,.night #quote{border-color:#3a2a18}
+.night #ride b{color:#a8743a}.night .d{background:none}.night .d,.night #place,.night .i,.night #sum,.night #quote{border-color:#3a2a18}
 #pick{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#c6b097;padding:4rem;overflow:auto;-webkit-overflow-scrolling:touch}
 #pick h2{font-size:3.4rem;margin-bottom:2rem}
 #pick a{display:inline-block;width:30%;margin:0 3% 1.6rem 0;padding:1.7rem 0;text-align:center;font-size:2.6rem;border:1px solid #8b745d;border-radius:1rem}
@@ -61,6 +62,7 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
   <div id="low">
    <div id="sum"></div>
    <div id="days"></div>
+   <div id="ride"></div>
    <div id="info"><div class="i"><div class="y" id="ly"></div><div id="ld"></div><div id="lt"></div></div><div class="i"><div class="y">日出日落</div><div id="sr"></div><div id="ss"></div></div><div class="i"><div class="y">國定假日</div><div id="hn"></div><div id="hc"></div></div></div>
   </div>
  </div>
@@ -123,12 +125,25 @@ function draw(){if(!W)return;var c=W.current,D=W.daily,t=key(tw()),o='',a=[],i,k
   o+='<div class="d">'+icon(D.weather_code[i])+'<b class="y">'+a[a.length-1].n+'</b><div class="s">'+md(k)+'</div><div class="t">'+g+'</div><div>'+wx(D.weather_code[i])+'</div><div class="s">降雨 '+(r==null?'--':r+'%')+'</div></div>'}
  $('days').innerHTML=o;
  if(a.length){var z='<span class="y">今日預報</span> '+a[0].x+'，氣溫 '+a[0].g+'。';if(a[0].r>=50)z+='出門記得帶傘。';if(a[0].hi-a[0].lo>=10)z+='早晚溫差大，留意添衣。';
-  if(a[1]){var f=Math.round(a[1].hi-a[0].hi);z+='明天'+a[1].x+(f>=2?'，高溫上升 '+f+' 度':f<=-2?'，高溫下降 '+(-f)+' 度':'，氣溫差不多')+'。'}$('sum').innerHTML=z}}
+  if(a[1]){var f=Math.round(a[1].hi-a[0].hi);z+='明天'+a[1].x+(f>=2?'，高溫上升 '+f+' 度':f<=-2?'，高溫下降 '+(-f)+' 度':'，氣溫差不多')+'。'}$('sum').innerHTML=z}ride()}
+var A=null; /* 空氣品質，一律取自同站 weather.json */
+function ride(){var c=W.current,H=W.hourly,e=$('ride');if(!H||c.wind_speed_10m==null){e.innerHTML='';return}
+ var now=Date.now(),v=c.wind_speed_10m,g=c.wind_gusts_10m||0,B=[1,6,12,20,29,39,50,62,75,89,103,118],b=0,rain=0,uv=0,n=0,i,t;while(b<12&&v>=B[b])b++;
+ for(i=0;i<H.time.length;i++){t=H.time[i].split(/[-T:]/);t=Date.UTC(t[0],t[1]-1,t[2],t[3])-288e5;if(t+36e5<=now||t>now+108e5)continue;n++;rain=Math.max(rain,H.precipitation_probability[i]||0);uv=Math.max(uv,H.uv_index[i]||0)}
+ var q=A&&now-A.at<216e5&&A.aq?A.aq.us_aqi:null,a=c.apparent_temperature,wet=c.weather_code>=51,o='';
+ var s=q>150?'空氣差，不宜騎車':wet?'下雨中，先別騎':rain>=60?'快下雨了，先別騎':g>=50||v>=30?'風大，小心騎':a>=36?'太熱，避開中午':q>100?'空氣稍差，別騎太猛':rain>=30?'可能下雨，帶雨衣':uv>=8?'可以騎，注意防曬':'適合騎車';
+ if(!n){e.innerHTML='';return}
+ var T=Math.round(c.temperature_2m),w=T>=20?'':T>=18?'建議搭背心':T>=15?'建議長袖加背心':'建議長袖加外套';
+ o='<span><b>'+s+(w?'・'+w:'')+'</b></span><span>'+(b?['北','東北','東','東南','南','西南','西','西北'][Math.round(c.wind_direction_10m/45)%8]+'風 '+b+' 級':'無風')+'</span><span>3 小時內降雨 '+Math.round(rain)+'%</span>';
+ if(uv>=1)o+='<span>紫外線 '+(uv<2.5?'低':uv<5.5?'中':uv<7.5?'高':uv<10.5?'過量':'危險')+'</span>';
+ if(q!=null)o+='<span>空氣'+(q<=50?'良好':q<=100?'普通':q<=150?'稍差':q<=200?'不健康':'很差')+' '+Math.round(q)+'</span>';
+ e.innerHTML=o}
+function loadA(){var p=pi;get('weather.json?a='+Date.now(),function(j){if(p===pi&&j[p]){A=j[p];if(W)ride()}},function(){})}
 function get(u,ok,bad){var x=new XMLHttpRequest(),done=false;function f(){if(!done){done=true;bad()}}
  x.onreadystatechange=function(){if(x.readyState!=4||done)return;var j=null;try{j=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&j){done=true;ok(j)}else f()};
  try{x.open('GET',u,true);x.timeout=20000;x.ontimeout=f;x.send()}catch(e){f()}}
 function save(j,p){if(p!==pi||!j.current||!j.daily)return;if(!j.at)j.at=Date.now();W=j;store('wc_w'+p,JSON.stringify(j));draw()}
-function load(){var p=pi,q='current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=4';
+function load(){loadA();var p=pi,q='current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=precipitation_probability,uv_index&forecast_hours=12&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=4';
  get('https://api.open-meteo.com/v1/forecast?latitude='+PL[p][1]+'&longitude='+PL[p][2]+'&'+q,function(j){save(j,p)},function(){
   get('weather.json?t='+Date.now(),function(j){if(j[p])save(j[p],p);else fail()},fail)})}
 function fail(){if(!W){$('wx').innerHTML='暫時連不到天氣';$('upd').innerHTML='5 分鐘內會再試'}setTimeout(function(){if(!W||Date.now()-W.at>15e5)load()},24e4)}
@@ -136,7 +151,7 @@ function cached(){W=null;try{W=JSON.parse(store('wc_w'+pi))}catch(e){}}
 function tap(e,f){e.onclick=f}
 tap($('tap'),function(){mode=!mode;cls()});
 tap($('place'),function(){var o='',i;for(i=0;i<PL.length;i++)o+='<a data-i="'+i+'" class="'+(i==pi?'on':'')+'">'+PL[i][0]+'</a>';$('list').innerHTML=o;$('pick').style.display='block';
- var as=$('list').getElementsByTagName('a');for(i=0;i<as.length;i++)tap(as[i],function(){pi=+this.getAttribute('data-i');store('wc_place',pi);$('pick').style.display='none';cached();if(!W){$('temp').innerHTML='--<small>°C</small>';$('wx').innerHTML='讀取天氣中';$('ico').innerHTML=$('hum').innerHTML=$('days').innerHTML=$('sum').innerHTML=$('upd').innerHTML=''}day();load()})});
+ var as=$('list').getElementsByTagName('a');for(i=0;i<as.length;i++)tap(as[i],function(){pi=+this.getAttribute('data-i');store('wc_place',pi);$('pick').style.display='none';A=null;$('ride').innerHTML='';cached();if(!W){$('temp').innerHTML='--<small>°C</small>';$('wx').innerHTML='讀取天氣中';$('ico').innerHTML=$('hum').innerHTML=$('days').innerHTML=$('sum').innerHTML=$('upd').innerHTML=''}day();load()})});
 window.onresize=size;cached();size();tick();setInterval(tick,1000);load();setInterval(load,12e5);
 </script>
 </body></html>
