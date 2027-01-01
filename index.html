@@ -112,7 +112,7 @@ function day(){var d=tw(),k=key(d),L=lunar(k),j=next(JQ,k),h=next(HD,k),s=sun(k,
 function tick(){var d=tw(),h=d.getUTCHours(),m=d.getUTCMinutes();
  $('sec').innerHTML=':'+p2(d.getUTCSeconds());var n=key(d)+'-'+h+'-'+m;if(n===last)return;
  if(last.split('-')[0]!=key(d))day();last=n;
- $('hm').innerHTML=(h%12||12)+':'+p2(m);$('part').innerHTML=h<5?'凌晨':h<8?'清晨':h<11?'上午':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';cls();draw()}
+ $('hm').innerHTML=p2(h)+':'+p2(m);$('part').innerHTML=h<5?'凌晨':h<8?'清晨':h<11?'上午':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';cls();draw()}
 function draw(){if(!W)return;var c=W.current,D=W.daily,t=key(tw()),o='',a=[],i,k;
  var age=Date.now()-W.at,u=tw(W.at);$('upd').innerHTML=(age>108e5?'資料較舊 ':'天氣更新 ')+(age>864e5?md(key(u))+' ':'')+p2(u.getUTCHours())+':'+p2(u.getUTCMinutes());
  $('temp').innerHTML=Math.round(c.temperature_2m)+'<small>°C</small>';$('wx').innerHTML=wx(c.weather_code);$('ico').innerHTML=icon(c.weather_code,!c.is_day);
