@@ -12,13 +12,10 @@ permissions:
 concurrency:
   group: pages
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 fetch_weather.py
       - name: Daily commit (GitHub pauses schedules on inactive repos)
         run: |
@@ -28,7 +25,14 @@ jobs:
             git add weather.json && git commit -m "Update weather" && git push
           fi
       - run: mkdir site && cp index.html icon.png weather.json site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
       - id: d
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
