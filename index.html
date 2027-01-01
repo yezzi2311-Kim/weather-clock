@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>天氣時鐘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="天氣時鐘">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0a1f4d}
+body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+#app{position:absolute;top:0;left:0;right:0;bottom:0;padding:2.4rem 2.8rem;background:#0a1f4d;background:-webkit-linear-gradient(top,#0a1f4d,#16408f);background:linear-gradient(to bottom,#0a1f4d,#16408f);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.y{color:#ffd873}.s{color:#b9cdf2}
+#top{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline}
+#date{font-size:3.4rem;font-weight:600}#upd{font-size:1.7rem}
+#mid{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center;min-height:0}
+#part{font-size:3rem;letter-spacing:.4rem}
+#clock{font-size:19rem;line-height:1.1;font-weight:200;font-family:"HelveticaNeue-UltraLight","HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+#sec{font-size:4rem;font-weight:300;display:inline-block;width:5.2rem;text-align:left;margin-right:-5.2rem}
+#now{margin-top:2.4rem;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#now svg{width:11rem;height:11rem}
+#temp{font-size:8.6rem;font-weight:200;margin:0 2.4rem 0 1.2rem;font-family:"HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif}
+#temp small{font-size:3rem}
+#desc{text-align:left}#desc b{display:block;font-size:3.6rem;font-weight:600}
+#place{display:inline-block;margin-top:.8rem;padding:.7rem 1.4rem;border:1px solid #6f93d8;border-radius:.8rem;font-size:2rem}
+#hum{font-size:2rem;margin-left:1rem}
+#sum{font-size:2.1rem;line-height:1.55;border-top:1px solid #4a6db5;padding:1.3rem 0}
+#days,#info{display:-webkit-flex;display:flex;margin:0 -.6rem}
+.d{-webkit-flex:1;flex:1;margin:0 .6rem;padding:1.3rem 1.5rem;border:1px solid #6f93d8;border-radius:1.2rem;background:rgba(255,255,255,.07);position:relative;font-size:1.9rem;line-height:1.5}
+.d b{font-size:2.3rem}.d svg{position:absolute;right:.9rem;top:.9rem;width:5rem;height:5rem}.d .t{font-size:3rem;line-height:1.4}
+#info{margin-top:1.6rem}
+.i{-webkit-flex:1;flex:1;margin:0 .6rem;padding:0 1.5rem;border-left:1px solid #4a6db5;font-size:2.3rem;line-height:1.5}
+.i:first-child{border-left:0}.i .y{font-size:1.8rem}
+#quote{text-align:center;font-size:2.4rem;line-height:1.5;border-top:1px solid #4a6db5;margin-top:1.6rem;padding-top:1.5rem}
+.land #main{display:-webkit-flex;display:flex;-webkit-flex:1;flex:1;min-height:0}
+#main{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0}
+.land #main{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center}
+.land #mid,.land #low{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}.land #low{margin-left:3rem}
+.land #clock{font-size:15rem}.land .d{padding:1.1rem;font-size:1.7rem}.land .d .t{font-size:2.4rem}.land .d svg{width:3.8rem;height:3.8rem}.land .i{padding:0 1rem;font-size:1.9rem}.land .i .y{font-size:1.6rem}
+.land #now svg{width:9rem;height:9rem}.land #temp{font-size:7rem}
+.night,.night #app{background:#000}.night #app{color:#a8743a}.night .y,.night .s{color:#8a6030}.night #app svg{opacity:.45}
+.night .d{background:none}.night .d,.night #place,.night .i,.night #sum,.night #quote{border-color:#3a2a18}
+#pick{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#0a1f4d;padding:4rem;overflow:auto;-webkit-overflow-scrolling:touch}
+#pick h2{font-size:3.4rem;margin-bottom:2rem}
+#pick a{display:inline-block;width:30%;margin:0 3% 1.6rem 0;padding:1.7rem 0;text-align:center;font-size:2.6rem;border:1px solid #6f93d8;border-radius:1rem}
+#pick a.on{background:#ffd873;color:#0a1f4d}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><div id="date"></div><div id="upd" class="s"></div></div>
+ <div id="main">
+  <div id="mid">
+   <div id="tap"><div id="part" class="y"></div><div id="clock"><span id="hm"></span><span id="sec"></span></div></div>
+   <div id="now"><span id="ico"></span><div id="temp">--<small>°C</small></div><div id="desc"><b id="wx">讀取天氣中</b><span id="place"></span><span id="hum" class="s"></span></div></div>
+  </div>
+  <div id="low">
+   <div id="sum"></div>
+   <div id="days"></div>
+   <div id="info"><div class="i"><div class="y" id="ly"></div><div id="ld"></div><div id="lt"></div></div><div class="i"><div class="y">日出日落</div><div id="sr"></div><div id="ss"></div></div><div class="i"><div class="y">國定假日</div><div id="hn"></div><div id="hc"></div></div></div>
+  </div>
+ </div>
+ <div id="quote"></div>
+</div>
+<div id="pick"><h2>選擇地點</h2><div id="list"></div></div>
+<script>
+var LM=[[20261109,10,2026],[20261209,11,2026],[20270108,12,2026],[20270206,1,2027],[20270308,2,2027],[20270407,3,2027],[20270506,4,2027],[20270605,5,2027],[20270704,6,2027],[20270802,7,2027],[20270901,8,2027],[20270930,9,2027],[20271029,10,2027],[20271128,11,2027],[20271228,12,2027],[20280126,1,2028],[20280225,2,2028],[20280326,3,2028],[20280425,4,2028],[20280524,5,2028],[20280623,-5,2028],[20280722,6,2028],[20280820,7,2028],[20280919,8,2028],[20281018,9,2028],[20281116,10,2028],[20281216,11,2028],[20290115,12,2028],[20290213,1,2029],[20290315,2,2029],[20290414,3,2029],[20290513,4,2029],[20290612,5,2029],[20290711,6,2029],[20290810,7,2029],[20290908,8,2029],[20291008,9,2029],[20291106,10,2029],[20291205,11,2029],[20300104,12,2029],[20300203,1,2030],[20300304,2,2030],[20300403,3,2030],[20300502,4,2030],[20300601,5,2030],[20300701,6,2030],[20300730,7,2030],[20300829,8,2030],[20300927,9,2030],[20301027,10,2030],[20301125,11,2030],[20301225,12,2030],[20310123,1,2031],[20310221,2,2031],[20310323,3,2031],[20310422,-3,2031],[20310521,4,2031],[20310620,5,2031],[20310719,6,2031],[20310818,7,2031],[20310917,8,2031],[20311016,9,2031],[20311115,10,2031],[20311214,11,2031],[20320113,12,2031],[20320211,1,2032],[20320312,2,2032],[20320410,3,2032],[20320509,4,2032],[20320608,5,2032],[20320707,6,2032],[20320806,7,2032],[20320905,8,2032],[20321004,9,2032],[20321103,10,2032],[20321203,11,2032],[20330101,12,2032],[20330131,1,2033],[20330301,2,2033],[20330331,3,2033],[20330429,4,2033],[20330528,5,2033],[20330627,6,2033],[20330726,7,2033],[20330825,8,2033],[20330923,9,2033],[20331023,10,2033],[20331122,11,2033],[20331222,-11,2033],[20340120,12,2033],[20340219,1,2034],[20340320,2,2034],[20340419,3,2034],[20340518,4,2034],[20340616,5,2034],[20340716,6,2034],[20340814,7,2034],[20340913,8,2034],[20341012,9,2034],[20341111,10,2034],[20341211,11,2034],[20350109,12,2034],[20350208,1,2035],[20350310,2,2035],[20350408,3,2035],[20350508,4,2035],[20350606,5,2035],[20350705,6,2035],[20350804,7,2035],[20350902,8,2035],[20351001,9,2035],[20351031,10,2035],[20351130,11,2035],[20351229,12,2035]];
+var JQ=[[20261107,"立冬"],[20261122,"小雪"],[20261207,"大雪"],[20261222,"冬至"],[20270105,"小寒"],[20270120,"大寒"],[20270204,"立春"],[20270219,"雨水"],[20270306,"驚蟄"],[20270321,"春分"],[20270405,"清明"],[20270420,"穀雨"],[20270506,"立夏"],[20270521,"小滿"],[20270606,"芒種"],[20270621,"夏至"],[20270707,"小暑"],[20270723,"大暑"],[20270808,"立秋"],[20270823,"處暑"],[20270908,"白露"],[20270923,"秋分"],[20271008,"寒露"],[20271023,"霜降"],[20271107,"立冬"],[20271122,"小雪"],[20271207,"大雪"],[20271222,"冬至"],[20280106,"小寒"],[20280120,"大寒"],[20280204,"立春"],[20280219,"雨水"],[20280305,"驚蟄"],[20280320,"春分"],[20280404,"清明"],[20280419,"穀雨"],[20280505,"立夏"],[20280520,"小滿"],[20280605,"芒種"],[20280621,"夏至"],[20280706,"小暑"],[20280722,"大暑"],[20280807,"立秋"],[20280822,"處暑"],[20280907,"白露"],[20280922,"秋分"],[20281008,"寒露"],[20281023,"霜降"],[20281107,"立冬"],[20281122,"小雪"],[20281206,"大雪"],[20281221,"冬至"],[20290105,"小寒"],[20290120,"大寒"],[20290203,"立春"],[20290218,"雨水"],[20290305,"驚蟄"],[20290320,"春分"],[20290404,"清明"],[20290420,"穀雨"],[20290505,"立夏"],[20290521,"小滿"],[20290605,"芒種"],[20290621,"夏至"],[20290707,"小暑"],[20290722,"大暑"],[20290807,"立秋"],[20290823,"處暑"],[20290907,"白露"],[20290923,"秋分"],[20291008,"寒露"],[20291023,"霜降"],[20291107,"立冬"],[20291122,"小雪"],[20291207,"大雪"],[20291221,"冬至"],[20300105,"小寒"],[20300120,"大寒"],[20300204,"立春"],[20300218,"雨水"],[20300305,"驚蟄"],[20300320,"春分"],[20300405,"清明"],[20300420,"穀雨"],[20300505,"立夏"],[20300521,"小滿"],[20300605,"芒種"],[20300621,"夏至"],[20300707,"小暑"],[20300723,"大暑"],[20300807,"立秋"],[20300823,"處暑"],[20300907,"白露"],[20300923,"秋分"],[20301008,"寒露"],[20301023,"霜降"],[20301107,"立冬"],[20301122,"小雪"],[20301207,"大雪"],[20301222,"冬至"],[20310105,"小寒"],[20310120,"大寒"],[20310204,"立春"],[20310219,"雨水"],[20310306,"驚蟄"],[20310321,"春分"],[20310405,"清明"],[20310420,"穀雨"],[20310506,"立夏"],[20310521,"小滿"],[20310606,"芒種"],[20310621,"夏至"],[20310707,"小暑"],[20310723,"大暑"],[20310808,"立秋"],[20310823,"處暑"],[20310908,"白露"],[20310923,"秋分"],[20311008,"寒露"],[20311023,"霜降"],[20311107,"立冬"],[20311122,"小雪"],[20311207,"大雪"],[20311222,"冬至"],[20320106,"小寒"],[20320120,"大寒"],[20320204,"立春"],[20320219,"雨水"],[20320305,"驚蟄"],[20320320,"春分"],[20320404,"清明"],[20320419,"穀雨"],[20320505,"立夏"],[20320520,"小滿"],[20320605,"芒種"],[20320621,"夏至"],[20320706,"小暑"],[20320722,"大暑"],[20320807,"立秋"],[20320822,"處暑"],[20320907,"白露"],[20320922,"秋分"],[20321008,"寒露"],[20321023,"霜降"],[20321107,"立冬"],[20321122,"小雪"],[20321206,"大雪"],[20321221,"冬至"],[20330105,"小寒"],[20330120,"大寒"],[20330203,"立春"],[20330218,"雨水"],[20330305,"驚蟄"],[20330320,"春分"],[20330404,"清明"],[20330420,"穀雨"],[20330505,"立夏"],[20330521,"小滿"],[20330605,"芒種"],[20330621,"夏至"],[20330707,"小暑"],[20330722,"大暑"],[20330807,"立秋"],[20330823,"處暑"],[20330907,"白露"],[20330923,"秋分"],[20331008,"寒露"],[20331023,"霜降"],[20331107,"立冬"],[20331122,"小雪"],[20331207,"大雪"],[20331221,"冬至"],[20340105,"小寒"],[20340120,"大寒"],[20340204,"立春"],[20340218,"雨水"],[20340305,"驚蟄"],[20340320,"春分"],[20340405,"清明"],[20340420,"穀雨"],[20340505,"立夏"],[20340521,"小滿"],[20340605,"芒種"],[20340621,"夏至"],[20340707,"小暑"],[20340723,"大暑"],[20340807,"立秋"],[20340823,"處暑"],[20340907,"白露"],[20340923,"秋分"],[20341008,"寒露"],[20341023,"霜降"],[20341107,"立冬"],[20341122,"小雪"],[20341207,"大雪"],[20341222,"冬至"],[20350105,"小寒"],[20350120,"大寒"],[20350204,"立春"],[20350219,"雨水"],[20350306,"驚蟄"],[20350321,"春分"],[20350405,"清明"],[20350420,"穀雨"],[20350505,"立夏"],[20350521,"小滿"],[20350606,"芒種"],[20350621,"夏至"],[20350707,"小暑"],[20350723,"大暑"],[20350807,"立秋"],[20350823,"處暑"],[20350908,"白露"],[20350923,"秋分"],[20351008,"寒露"],[20351023,"霜降"],[20351107,"立冬"],[20351122,"小雪"],[20351207,"大雪"],[20351222,"冬至"]];
+var HD=[[20270101,"元旦"],[20270205,"除夕"],[20270206,"春節"],[20270228,"和平紀念日"],[20270404,"兒童節"],[20270405,"清明節"],[20270501,"勞動節"],[20270609,"端午節"],[20270915,"中秋節"],[20270928,"教師節"],[20271010,"國慶日"],[20271025,"光復節"],[20271225,"行憲紀念日"],[20280101,"元旦"],[20280125,"除夕"],[20280126,"春節"],[20280228,"和平紀念日"],[20280404,"兒童節"],[20280404,"清明節"],[20280501,"勞動節"],[20280528,"端午節"],[20280928,"教師節"],[20281003,"中秋節"],[20281010,"國慶日"],[20281025,"光復節"],[20281225,"行憲紀念日"],[20290101,"元旦"],[20290212,"除夕"],[20290213,"春節"],[20290228,"和平紀念日"],[20290404,"兒童節"],[20290404,"清明節"],[20290501,"勞動節"],[20290616,"端午節"],[20290922,"中秋節"],[20290928,"教師節"],[20291010,"國慶日"],[20291025,"光復節"],[20291225,"行憲紀念日"],[20300101,"元旦"],[20300202,"除夕"],[20300203,"春節"],[20300228,"和平紀念日"],[20300404,"兒童節"],[20300405,"清明節"],[20300501,"勞動節"],[20300605,"端午節"],[20300912,"中秋節"],[20300928,"教師節"],[20301010,"國慶日"],[20301025,"光復節"],[20301225,"行憲紀念日"],[20310101,"元旦"],[20310122,"除夕"],[20310123,"春節"],[20310228,"和平紀念日"],[20310404,"兒童節"],[20310405,"清明節"],[20310501,"勞動節"],[20310624,"端午節"],[20310928,"教師節"],[20311001,"中秋節"],[20311010,"國慶日"],[20311025,"光復節"],[20311225,"行憲紀念日"],[20320101,"元旦"],[20320210,"除夕"],[20320211,"春節"],[20320228,"和平紀念日"],[20320404,"兒童節"],[20320404,"清明節"],[20320501,"勞動節"],[20320612,"端午節"],[20320919,"中秋節"],[20320928,"教師節"],[20321010,"國慶日"],[20321025,"光復節"],[20321225,"行憲紀念日"],[20330101,"元旦"],[20330130,"除夕"],[20330131,"春節"],[20330228,"和平紀念日"],[20330404,"兒童節"],[20330404,"清明節"],[20330501,"勞動節"],[20330601,"端午節"],[20330908,"中秋節"],[20330928,"教師節"],[20331010,"國慶日"],[20331025,"光復節"],[20331225,"行憲紀念日"],[20340101,"元旦"],[20340218,"除夕"],[20340219,"春節"],[20340228,"和平紀念日"],[20340404,"兒童節"],[20340405,"清明節"],[20340501,"勞動節"],[20340620,"端午節"],[20340927,"中秋節"],[20340928,"教師節"],[20341010,"國慶日"],[20341025,"光復節"],[20341225,"行憲紀念日"],[20350101,"元旦"],[20350207,"除夕"],[20350208,"春節"],[20350228,"和平紀念日"],[20350404,"兒童節"],[20350405,"清明節"],[20350501,"勞動節"],[20350610,"端午節"],[20350916,"中秋節"],[20350928,"教師節"],[20351010,"國慶日"],[20351025,"光復節"],[20351225,"行憲紀念日"]];
+
+var PL=[['屏東市',22.67,120.49],['長治',22.68,120.53],['麟洛',22.65,120.53],['九如',22.74,120.49],['里港',22.78,120.49],['鹽埔',22.75,120.57],['高樹',22.83,120.6],['萬丹',22.59,120.48],['內埔',22.61,120.57],['萬巒',22.57,120.57],['潮州',22.55,120.54],['新園',22.54,120.46],['東港',22.47,120.45],['林邊',22.43,120.52],['佳冬',22.42,120.55],['枋寮',22.37,120.59],['三地門',22.71,120.65],['小琉球',22.34,120.37],['車城',22.07,120.71],['恆春',22,120.74],['高雄市',22.63,120.3]];
+var QT=['學而時習之，不亦說乎。|論語','千里之行，始於足下。|老子','知人者智，自知者明。|老子','三人行，必有我師焉。|論語','己所不欲，勿施於人。|論語','溫故而知新，可以為師矣。|論語','歲寒，然後知松柏之後彫也。|論語','上善若水。|老子','知足者富。|老子','天行健，君子以自強不息。|易經','地勢坤，君子以厚德載物。|易經','苟日新，日日新，又日新。|大學','鍥而不舍，金石可鏤。|荀子','不積跬步，無以至千里。|荀子','君子和而不同。|論語','德不孤，必有鄰。|論語','欲速則不達。|論語','見賢思齊焉，見不賢而內自省也。|論語','逝者如斯夫，不舍晝夜。|論語','為者常成，行者常至。|晏子春秋','合抱之木，生於毫末。|老子','大巧若拙，大辯若訥。|老子','生於憂患，而死於安樂也。|孟子','天時不如地利，地利不如人和。|孟子','行到水窮處，坐看雲起時。|王維','長風破浪會有時，直挂雲帆濟滄海。|李白','山重水複疑無路，柳暗花明又一村。|陸游','欲窮千里目，更上一層樓。|王之渙','會當凌絕頂，一覽眾山小。|杜甫','紙上得來終覺淺，絕知此事要躬行。|陸游','歲月不待人。|陶淵明'];
+var WD='日一二三四五六',$=function(i){return document.getElementById(i)},app=document.documentElement;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function p2(n){return n<10?'0'+n:''+n}
+function tw(ms){return new Date((ms===undefined?Date.now():ms)+288e5)} /* 用 getUTC* 讀取即為台灣時間 */
+function key(d){return d.getUTCFullYear()*1e4+(d.getUTCMonth()+1)*100+d.getUTCDate()}
+function kms(k){return Date.UTC(Math.floor(k/1e4),Math.floor(k/100)%100-1,k%100)}
+function md(k){return Math.floor(k/100)%100+'月'+k%100+'日'}
+var pi=+store('wc_place')||0;if(!PL[pi])pi=0;
+function size(){var w=window.innerWidth,h=window.innerHeight,l=w>h;app.style.fontSize=(l?Math.min(w/102.4,h/72):Math.min(w/76.8,h/98))+'px';cls()}
+var mode=null,modeAuto=null;
+function cls(){var h=tw().getUTCHours(),a=h>=22||h<6;if(modeAuto!==a){modeAuto=a;mode=a}
+ app.className=(window.innerWidth>window.innerHeight?'land':'')+(mode?' night':'')}
+function lunar(k){var i=LM.length-1;while(i>0&&LM[i][0]>k)i--;var r=LM[i],n=Math.round((kms(k)-kms(r[0]))/864e5)+1,M=['正','二','三','四','五','六','七','八','九','十','十一','十二'],N='一二三四五六七八九十';
+ var ds=n<11?'初'+N.charAt(n-1):n<20?'十'+N.charAt(n-11):n==20?'二十':n<30?'廿'+N.charAt(n-21):'三十';
+ return{y:'甲乙丙丁戊己庚辛壬癸'.charAt((r[2]-4)%10)+'子丑寅卯辰巳午未申酉戌亥'.charAt((r[2]-4)%12)+'年 '+'鼠牛虎兔龍蛇馬羊猴雞狗豬'.charAt((r[2]-4)%12),d:(r[1]<0?'閏':'')+M[Math.abs(r[1])-1]+'月'+ds}}
+function next(a,k){for(var i=0;i<a.length;i++)if(a[i][0]>=k)return a[i];return null}
+function ago(k,t){var n=Math.round((kms(t)-kms(k))/864e5);return n===0?'今天':n==1?'明天':'還有 '+n+' 天'}
+function sun(k,la,lo){var R=Math.PI/180,n=Math.round((kms(k)-Date.UTC(2000,0,1))/864e5)-lo/360+0.0008,M=(357.5291+0.98560028*n)%360,C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R),L=(M+C+282.9372)%360,T=n+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R),D=Math.asin(Math.sin(L*R)*Math.sin(23.44*R)),H=Math.acos((Math.sin(-0.833*R)-Math.sin(la*R)*Math.sin(D))/(Math.cos(la*R)*Math.cos(D)))/R/360;
+ function f(x){var m=Math.round(((x+0.5+8/24)%1+1)%1*1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}return[f(T-H),f(T+H)]}
+function icon(c,night){var S='<svg viewBox="0 0 64 64">',i,
+ sunS=function(x,y,r){var o='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffd05a"/>';for(i=0;i<8;i++){var a=i*Math.PI/4;o+='<line x1="'+(x+Math.cos(a)*(r+4))+'" y1="'+(y+Math.sin(a)*(r+4))+'" x2="'+(x+Math.cos(a)*(r+8))+'" y2="'+(y+Math.sin(a)*(r+8))+'" stroke="#ffd05a" stroke-width="3" stroke-linecap="round"/>'}return o},
+ moon='<path d="M40 12a18 18 0 1 0 12 30A20 20 0 0 1 40 12z" fill="#ffe6a3"/>',
+ cl='<path d="M18 48a10 10 0 0 1 0-20 14 14 0 0 1 27-2 11 11 0 0 1 2 22z" fill="#eef4ff"/>',up='<g transform="translate(0,-8)">'+cl+'</g>',
+ rain='<path d="M22 46l-3 9M33 46l-3 9M44 46l-3 9" stroke="#7cc4ff" stroke-width="3.5" stroke-linecap="round"/>';
+ if(c<=1)S+=night?moon:sunS(32,32,13);else if(c==2)S+=(night?'<g transform="translate(16,-6) scale(.7)">'+moon+'</g>':sunS(44,20,9))+cl;
+ else if(c==3)S+=cl;else if(c<50)S+=up+'<path d="M14 48h36M20 56h26" stroke="#c3d2ec" stroke-width="3.5" stroke-linecap="round"/>';
+ else if(c>=95)S+=up+'<path d="M34 40l-8 11h7l-3 10 10-13h-7l4-8z" fill="#ffd05a"/>';else S+=up+rain;return S+'</svg>'}
+function wx(c){var m={0:'晴朗',1:'大致晴朗',2:'多雲時晴',3:'陰天',45:'有霧',48:'有霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'下雨',65:'大雨',80:'短暫陣雨',81:'陣雨',82:'強陣雨',95:'雷雨',96:'雷雨',97:'強雷雨',99:'強雷雨'};return m[c]||(c>=71&&c<=77||c==85||c==86?'下雪':c<70?'下雨':'多變')}
+var last='',W=null;
+function day(){var d=tw(),k=key(d),L=lunar(k),j=next(JQ,k),h=next(HD,k),s=sun(k,PL[pi][1],PL[pi][2]),q=QT[Math.floor(kms(k)/864e5)%QT.length].split('|');
+ $('date').innerHTML=d.getUTCFullYear()+'年'+md(k)+' <span class="y">星期'+WD.charAt(d.getUTCDay())+'</span>';
+ $('ly').innerHTML='農曆'+L.y;$('ld').innerHTML=L.d;$('lt').innerHTML=j?j[1]+' '+(j[0]==k?'今天':md(j[0])):'';
+ $('sr').innerHTML='日出 '+s[0];$('ss').innerHTML='日落 '+s[1];
+ $('hn').innerHTML=h?h[1]+' '+md(h[0]):'';$('hc').innerHTML=h?ago(k,h[0]):'';
+ $('quote').innerHTML=q[0]+'<span class="y">——'+q[1]+'</span>';$('place').innerHTML=PL[pi][0]+' ▾';draw()}
+function tick(){var d=tw(),h=d.getUTCHours(),m=d.getUTCMinutes();
+ $('sec').innerHTML=':'+p2(d.getUTCSeconds());var n=key(d)+'-'+h+'-'+m;if(n===last)return;
+ if(last.split('-')[0]!=key(d))day();last=n;
+ $('hm').innerHTML=(h%12||12)+':'+p2(m);$('part').innerHTML=h<5?'凌晨':h<8?'清晨':h<11?'上午':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';cls();draw()}
+function draw(){if(!W)return;var c=W.current,D=W.daily,t=key(tw()),o='',a=[],i,k;
+ var age=Date.now()-W.at,u=tw(W.at);$('upd').innerHTML=(age>108e5?'資料較舊 ':'天氣更新 ')+(age>864e5?md(key(u))+' ':'')+p2(u.getUTCHours())+':'+p2(u.getUTCMinutes());
+ $('temp').innerHTML=Math.round(c.temperature_2m)+'<small>°C</small>';$('wx').innerHTML=wx(c.weather_code);$('ico').innerHTML=icon(c.weather_code,!c.is_day);
+ $('hum').innerHTML='體感 '+Math.round(c.apparent_temperature)+'°　濕度 '+Math.round(c.relative_humidity_2m)+'%';
+ for(i=0;i<D.time.length&&a.length<3;i++){k=+D.time[i].replace(/-/g,'');if(k<t)continue;
+  var r=D.precipitation_probability_max[i],g=Math.round(D.temperature_2m_min[i])+'°–'+Math.round(D.temperature_2m_max[i])+'°';
+  a.push({n:k==t?'今天':'星期'+WD.charAt(new Date(kms(k)).getUTCDay()),x:wx(D.weather_code[i]),g:g,r:r,lo:D.temperature_2m_min[i],hi:D.temperature_2m_max[i]});
+  o+='<div class="d">'+icon(D.weather_code[i])+'<b class="y">'+a[a.length-1].n+'</b><div class="s">'+md(k)+'</div><div class="t">'+g+'</div><div>'+wx(D.weather_code[i])+'</div><div class="s">降雨 '+(r==null?'--':r+'%')+'</div></div>'}
+ $('days').innerHTML=o;
+ if(a.length){var z='<span class="y">今日預報</span> '+a[0].x+'，氣溫 '+a[0].g+'。';if(a[0].r>=50)z+='出門記得帶傘。';if(a[0].hi-a[0].lo>=10)z+='早晚溫差大，留意添衣。';
+  if(a[1]){var f=Math.round(a[1].hi-a[0].hi);z+='明天'+a[1].x+(f>=2?'，高溫上升 '+f+' 度':f<=-2?'，高溫下降 '+(-f)+' 度':'，氣溫差不多')+'。'}$('sum').innerHTML=z}}
+function get(u,ok,bad){var x=new XMLHttpRequest(),done=false;function f(){if(!done){done=true;bad()}}
+ x.onreadystatechange=function(){if(x.readyState!=4||done)return;var j=null;try{j=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&j){done=true;ok(j)}else f()};
+ try{x.open('GET',u,true);x.timeout=20000;x.ontimeout=f;x.send()}catch(e){f()}}
+function save(j,p){if(p!==pi||!j.current||!j.daily)return;if(!j.at)j.at=Date.now();W=j;store('wc_w'+p,JSON.stringify(j));draw()}
+function load(){var p=pi,q='current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=4';
+ get('https://api.open-meteo.com/v1/forecast?latitude='+PL[p][1]+'&longitude='+PL[p][2]+'&'+q,function(j){save(j,p)},function(){
+  get('weather.json?t='+Date.now(),function(j){if(j[p])save(j[p],p);else fail()},fail)})}
+function fail(){if(!W){$('wx').innerHTML='暫時連不到天氣';$('upd').innerHTML='5 分鐘內會再試'}setTimeout(function(){if(!W||Date.now()-W.at>15e5)load()},24e4)}
+function cached(){W=null;try{W=JSON.parse(store('wc_w'+pi))}catch(e){}}
+function tap(e,f){e.onclick=f}
+tap($('tap'),function(){mode=!mode;cls()});
+tap($('place'),function(){var o='',i;for(i=0;i<PL.length;i++)o+='<a data-i="'+i+'" class="'+(i==pi?'on':'')+'">'+PL[i][0]+'</a>';$('list').innerHTML=o;$('pick').style.display='block';
+ var as=$('list').getElementsByTagName('a');for(i=0;i<as.length;i++)tap(as[i],function(){pi=+this.getAttribute('data-i');store('wc_place',pi);$('pick').style.display='none';cached();if(!W){$('temp').innerHTML='--<small>°C</small>';$('wx').innerHTML='讀取天氣中';$('ico').innerHTML=$('hum').innerHTML=$('days').innerHTML=$('sum').innerHTML=$('upd').innerHTML=''}day();load()})});
+window.onresize=size;cached();size();tick();setInterval(tick,1000);load();setInterval(load,12e5);
+</script>
+</body></html>
