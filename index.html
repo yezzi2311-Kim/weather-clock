@@ -27,7 +27,9 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 #temp small{font-size:3rem}
 #desc{text-align:left}#desc b{display:block;font-size:3.6rem;font-weight:600}
 #place{display:inline-block;margin-top:.8rem;padding:.7rem 1.4rem;border:1px solid #8b745d;border-radius:.8rem;font-size:2rem}
-#hum{font-size:2rem;margin-left:1rem}
+#hum{display:block;margin-top:.8rem;font-size:1.8rem;white-space:nowrap}
+#cal{margin-left:2.4rem;padding-left:1.6rem;border-left:1px solid #957e67}#cal table{border-collapse:collapse;table-layout:fixed;width:20.3rem}
+#cal td{font-size:1.6rem;line-height:2.2rem;height:2.2rem;text-align:center}#cal i{display:block;width:2.6rem;margin:0 auto;font-style:normal;border-radius:.6rem;background:#642d1c;color:#c6b097}
 .row{display:-webkit-flex;display:flex;margin:0 -.6rem 1.2rem}.row:last-child{margin-bottom:0}
 .c{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin:0 .6rem;padding:1.2rem 1.6rem;border:1px solid #957e67;border-radius:1.4rem;background:rgba(255,255,255,.1);font-size:1.9rem;line-height:1.5;white-space:nowrap;overflow:hidden}
 .c small{font-size:1.6rem;margin-left:.7rem}
@@ -38,11 +40,12 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
 #main{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0}
 .land #main{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center}
 .land #mid,.land #low{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}.land #low{margin-left:3rem}
-.land #clock{font-size:14.5rem}.land .c{padding:1.1rem 1.1rem;font-size:1.5rem}.land .c small{font-size:1.3rem;margin-left:.5rem}.land .t{font-size:2.2rem}.land .t svg{width:3.4rem;height:3.4rem;right:-.3rem;top:0}.land #ln .c{padding-left:1.7rem}.land .h{display:none}#hum{white-space:nowrap}.land #hum{display:block;margin:.6rem 0 0}
+.land #clock{font-size:14.5rem}.land .c{padding:1.1rem 1.1rem;font-size:1.5rem}.land .c small{font-size:1.3rem;margin-left:.5rem}.land .t{font-size:2.2rem}.land .t svg{width:3.4rem;height:3.4rem;right:-.3rem;top:0}.land #ln .c{padding-left:1.7rem}.land .h{display:none}
+.land #now{-webkit-flex-wrap:wrap;flex-wrap:wrap}.land #cal{margin:1.8rem 6rem 0;padding:1.4rem 0 0;border-left:0;border-top:1px solid #957e67}.land #cal table{width:30rem}
 .land #now svg{width:9rem;height:9rem}.land #temp{font-size:7rem}
 .night,.night #app{background:#000}.night #app{color:#dea258}.night .y,.night .s{color:#8a6030}
 .night [fill="#fbf8f2"]{fill:#7a5429}.night [fill="#a05a1e"],.night [fill="#7d4f1a"]{fill:#c48a44}.night [stroke="#a05a1e"]{stroke:#c48a44}.night [stroke="#35596e"],.night [stroke="#65574a"]{stroke:#a8743a}
-.night .c{background:none}.night .c,.night #ln .c,.night #place{border-color:#3a2a18}
+.night .c{background:none}.night .c,.night #ln .c,.night #place,.night #cal{border-color:#3a2a18}.night #cal i{background:#dea258;color:#000}
 #pick{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#c6b097;padding:4rem;overflow:auto;-webkit-overflow-scrolling:touch}
 #pick h2{font-size:3.4rem;margin-bottom:2rem}
 #pick a{display:inline-block;width:30%;margin:0 3% 1.6rem 0;padding:1.7rem 0;text-align:center;font-size:2.6rem;border:1px solid #8b745d;border-radius:1rem}
@@ -55,7 +58,7 @@ body{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei","W
  <div id="main">
   <div id="mid">
    <div id="tap"><div id="part" class="y"></div><div id="clock"><span id="hm"></span><span id="sec"></span></div></div>
-   <div id="now"><span id="ico"></span><div id="temp">--<small>°C</small></div><div id="desc"><b id="wx">讀取天氣中</b><span id="place"></span><span id="hum" class="s"></span></div></div>
+   <div id="now"><span id="ico"></span><div id="temp">--<small>°C</small></div><div id="desc"><b id="wx">讀取天氣中</b><span id="place"></span><span id="hum" class="s"></span></div><div id="cal"></div></div>
   </div>
   <div id="low">
    <div class="row" id="days"></div>
@@ -102,12 +105,17 @@ function icon(c,night){var S='<svg viewBox="0 0 64 64">',i,
  else if(c>=95)S+=up+'<path d="M34 40l-8 11h7l-3 10 10-13h-7l4-8z" fill="#a05a1e"/>';else S+=up+rain;return S+'</svg>'}
 function wx(c){var m={0:'晴朗',1:'大致晴朗',2:'多雲時晴',3:'陰天',45:'有霧',48:'有霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'下雨',65:'大雨',80:'短暫陣雨',81:'陣雨',82:'強陣雨',95:'雷雨',96:'雷雨',97:'強雷雨',99:'強雷雨'};return m[c]||(c>=71&&c<=77||c==85||c==86?'下雪':c<70?'下雨':'多變')}
 var last='',W=null;
+function cal(k){var y=Math.floor(k/1e4),m=Math.floor(k/100)%100,b=k-k%100,w=new Date(Date.UTC(y,m-1,1)).getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate(),o='<table><tr>',i,d,h;
+ for(i=0;i<7;i++)o+='<td class="'+(i%6?'s':'y')+'">'+WD.charAt(i)+'</td>';
+ for(i=0;i<w+n||i%7;i++){d=i-w+1;if(i%7===0)o+='</tr><tr>';h=next(HD,b+d);
+  o+=d<1||d>n?'<td></td>':'<td'+(i%7%6===0||h&&h[0]==b+d?' class="y"':'')+'>'+(b+d==k?'<i>'+d+'</i>':d)+'</td>'}
+ $('cal').innerHTML=o+'</tr></table>'}
 function day(){var d=tw(),k=key(d),L=lunar(k),j=next(JQ,k),h=next(HD,k),s=sun(k,PL[pi][1],PL[pi][2]),q=QT[Math.floor(kms(k)/864e5)%QT.length].split('|');
  $('date').innerHTML=d.getUTCFullYear()+'年'+md(k)+' <span class="y">星期'+WD.charAt(d.getUTCDay())+'</span>';
  var x=s[0].split(':'),z=s[1].split(':'),n=z[0]*60+ +z[1]-x[0]*60-x[1];
  tile('l',L.y,L.d,j?j[1]+' '+(j[0]==k?'今天':md(j[0])):'');tile('s','',s[0]+'–'+s[1],'白天 '+Math.floor(n/60)+' 小時 '+n%60+' 分');
  if(h)tile('h',ago(k,h[0]),h[1],md(h[0]));
- $('quote').innerHTML=q[0]+'<span class="y">——'+q[1]+'</span>';$('place').innerHTML=PL[pi][0]+' ▾';draw()}
+ $('quote').innerHTML=q[0]+'<span class="y">——'+q[1]+'</span>';$('place').innerHTML=PL[pi][0]+' ▾';cal(k);draw()}
 function tick(){var d=tw(),h=d.getUTCHours(),m=d.getUTCMinutes();
  $('sec').innerHTML=':'+p2(d.getUTCSeconds());var n=key(d)+'-'+h+'-'+m;if(n===last)return;
  if(last.split('-')[0]!=key(d))day();last=n;
